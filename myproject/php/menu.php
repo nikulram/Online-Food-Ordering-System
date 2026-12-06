@@ -22,6 +22,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
 // Handle POST request to add or delete menu items
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (empty($_SESSION['user_id']) || empty($_SESSION['is_admin'])) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Forbidden']);
+        exit();
+    }
+
     $data = json_decode(file_get_contents('php://input'), true);
     $action = $data['action'];
 
